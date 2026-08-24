@@ -1,5 +1,6 @@
 import { Home, ShoppingBag, User, Settings, LogOut } from "lucide-react";
 
+
 const menuItems = [
   { icon: Home, label: "Home" },
   { icon: ShoppingBag, label: "Products" },
