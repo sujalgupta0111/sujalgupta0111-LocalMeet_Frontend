@@ -1,4 +1,4 @@
-import { Header, Sidebar,Footer} from "@/components/layout";
+import { Header, Sidebar,Footer} from "@/components/mycomponents/layout";
 
 
 const MainLayout = () => {

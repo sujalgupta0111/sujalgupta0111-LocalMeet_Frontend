@@ -1,6 +1,5 @@
-import CreateAccountPage from "@/pages/CreateAccountPage";
+import RegistrationPage from "@/pages/RegistrationPage";
 import LoginPage from "@/pages/LoginPage";
-
 import MainLayout from "@/layouts/MainLayout";
 
 const loginRoutes = [
@@ -9,12 +8,13 @@ const loginRoutes = [
     element: <LoginPage />,
   },
   {
-    path: "/register",
-    element: <CreateAccountPage />,
-  },
-  {
     path: "/dashboard",
     element: <MainLayout />,
+  },
+
+   {
+    path: "/register",
+    element: <RegistrationPage />,
   },
 ];
 

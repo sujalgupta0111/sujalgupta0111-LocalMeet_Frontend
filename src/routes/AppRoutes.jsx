@@ -4,7 +4,6 @@ import loginRoutes from "./login/loginRoutes";
 export default function AppRoutes() {
   return (
     <Routes>
-     
       {loginRoutes.map(({ path, element }) => (
         <Route key={path} path={path} element={element} />
       ))}

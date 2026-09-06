@@ -14,11 +14,15 @@ const loginUser = async (username, password) => {
 
   const data = await response.json();
 
+  if (data?.token) {
+    localStorage.setItem("token", data.token);
+  }
+
+
   if (!response.ok) {
     throw new Error(data.message || "Login failed");
   }
 
-  console.log(data);
 
   return data;
 };

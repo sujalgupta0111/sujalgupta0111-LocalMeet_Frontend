@@ -1,4 +1,4 @@
-import Button from '@/components/ui/Button'
+import Button from '@/components/mycomponents/ui/Button'
 import { benefits, features, metrics } from '@/constants/siteContent'
 
 export default function HomePage() {
