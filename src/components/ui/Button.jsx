@@ -1,169 +1,55 @@
-import React, { forwardRef } from "react";
-import clsx from "clsx";
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { cva } from "class-variance-authority";
 
-const variantStyles = {
-  primary:"bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800",
-  secondary:"bg-gray-100 text-gray-900 hover:bg-gray-200 active:bg-gray-300",
-  outline:"border border-gray-300 bg-transparent text-gray-900 hover:bg-gray-100 active:bg-gray-200",
-  danger:"bg-red-600 text-white hover:bg-red-700 active:bg-red-800",
-  ghost:"bg-transparent text-gray-700 hover:bg-gray-100 active:bg-gray-200",
-};
+import { cn } from "@/lib/utils"
 
-const sizeStyles = {
-  sm: "min-h-8 px-3 text-sm",
-  md: "min-h-10 px-4 text-sm",
-  lg: "min-h-12 px-6 text-base",
-};
-
-const iconSizeStyles = {
-  sm: "[&>svg]:size-4",
-  md: "[&>svg]:size-5",
-  lg: "[&>svg]:size-5",
-};
-
-const Spinner = () => {
-  return (
-    <svg
-      className="size-4 shrink-0 animate-spin"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle
-        cx="12"
-        cy="12"
-        r="9"
-        stroke="currentColor"
-        strokeWidth="3"
-        className="opacity-25"
-      />
-
-      <path
-        d="M21 12a9 9 0 0 0-9-9"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        className="opacity-90"
-      />
-    </svg>
-  );
-};
-
-const Button = forwardRef(
-  (
-    {
-      children,
-      type = "button",
-      variant = "primary",
-      size = "md",
-
-      leftIcon,
-      rightIcon,
-
-      loading = false,
-      loadingText,
-      loadingContent = "inline",
-      preserveWidth = true,
-
-      disabled = false,
-      className,
-
-      "aria-label": ariaLabel,
-
-      ...props
+const buttonVariants = cva(
+  "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-xs/relaxed font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        outline:
+          "border-border hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-input/30",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+        ghost:
+          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+        destructive:
+          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default:
+          "h-7 gap-1 px-2 text-xs/relaxed has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+        xs: "h-5 gap-1 rounded-sm px-2 text-[0.625rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-2.5",
+        sm: "h-6 gap-1 px-2 text-xs/relaxed has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        lg: "h-8 gap-1 px-2.5 text-xs/relaxed has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-4",
+        icon: "size-7 [&_svg:not([class*='size-'])]:size-3.5",
+        "icon-xs": "size-5 rounded-sm [&_svg:not([class*='size-'])]:size-2.5",
+        "icon-sm": "size-6 [&_svg:not([class*='size-'])]:size-3",
+        "icon-lg": "size-8 [&_svg:not([class*='size-'])]:size-4",
+      },
     },
-    ref
-  ) => {
-    const isDisabled = disabled || loading;
-
-    const content = loading
-      ? loadingText ?? children
-      : children;
-
-    return (
-      <button
-        ref={ref}
-        type={type}
-        disabled={isDisabled}
-        aria-busy={loading}
-        aria-disabled={isDisabled || undefined}
-        aria-label={ariaLabel}
-        className={clsx(
-          // Base
-          "inline-flex items-center justify-center gap-2",
-          "rounded-lg font-medium",
-          "whitespace-nowrap",
-          "transition-colors duration-200",
-          "select-none",
-
-          // Focus
-          "focus:outline-none",
-          "focus-visible:ring-2",
-          "focus-visible:ring-blue-500",
-          "focus-visible:ring-offset-2",
-
-          // Disabled
-          "disabled:pointer-events-none",
-          "disabled:cursor-not-allowed",
-          "disabled:opacity-50",
-
-          // Reduced motion
-          "motion-reduce:transition-none",
-
-          // Variant
-          variantStyles[variant],
-
-          // Size
-          sizeStyles[size],
-
-          // Icon size
-          iconSizeStyles[size],
-
-          // Custom class
-          className
-        )}
-        {...props}
-      >
-        {loading ? (
-          <>
-            <Spinner />
-
-            {loadingContent === "replace" ? (
-              <span>
-                {loadingText ?? "Loading..."}
-              </span>
-            ) : (
-              <span>{content}</span>
-            )}
-          </>
-        ) : (
-          <>
-            {leftIcon && (
-              <span
-                className="shrink-0"
-                aria-hidden="true"
-              >
-                {leftIcon}
-              </span>
-            )}
-
-            <span>{children}</span>
-
-            {rightIcon && (
-              <span
-                className="shrink-0"
-                aria-hidden="true"
-              >
-                {rightIcon}
-              </span>
-            )}
-          </>
-        )}
-      </button>
-    );
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
   }
-);
+)
 
-Button.displayName = "Button";
+function Button({
+  className,
+  variant = "default",
+  size = "default",
+  ...props
+}) {
+  return (
+    <ButtonPrimitive
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props} />
+  );
+}
 
-export default Button;
+export { Button, buttonVariants }

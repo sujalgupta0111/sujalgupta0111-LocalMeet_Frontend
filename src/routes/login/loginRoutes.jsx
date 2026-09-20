@@ -1,7 +1,7 @@
-import CreateAccountPage from "@/pages/CreateAccountPage";
+import RegistrationPage from "@/pages/RegistrationPage";
 import LoginPage from "@/pages/LoginPage";
-
-import MainLayout from "@/layouts/MainLayout";
+import ForgotPasswordPage from "@/pages/ForgotPasswordPage";
+import MainLayout from "@/components/layouts/MainLayout";
 
 const loginRoutes = [
   {
@@ -9,12 +9,20 @@ const loginRoutes = [
     element: <LoginPage />,
   },
   {
-    path: "/register",
-    element: <CreateAccountPage />,
+    path: "/login",
+    element: <LoginPage />,
+  },
+  {
+    path: "/forgot-password",
+    element: <ForgotPasswordPage />,
   },
   {
     path: "/dashboard",
     element: <MainLayout />,
+  },
+  {
+    path: "/register",
+    element: <RegistrationPage />,
   },
 ];
 

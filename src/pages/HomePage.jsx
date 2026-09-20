@@ -1,5 +1,5 @@
-import Button from '@/components/ui/Button'
-import { benefits, features, metrics } from '@/constants/siteContent'
+import Button from '@/components/mycomponents/ui/Button'
+import { benefits, features, metrics } from '@/constants/pagecostants'
 
 export default function HomePage() {
   return (

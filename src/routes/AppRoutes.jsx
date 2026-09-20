@@ -1,13 +1,19 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import loginRoutes from "./login/loginRoutes";
+import protectedRoutes from "./protected";
+import unprotectedRoutes from "./unprotected";
 
 export default function AppRoutes() {
+  const renderRoutes = (routes) =>
+    routes.map(({ path, element, children, index }) => (
+      <Route key={path || "index"} path={path} index={index} element={element}>
+        {children && renderRoutes(children)}
+      </Route>
+    ));
+
   return (
     <Routes>
-     
-      {loginRoutes.map(({ path, element }) => (
-        <Route key={path} path={path} element={element} />
-      ))}
+      {renderRoutes(unprotectedRoutes)}
+      {renderRoutes(protectedRoutes)}
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );

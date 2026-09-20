@@ -12,13 +12,25 @@ const loginUser = async (username, password) => {
     }),
   });
 
-  const data = await response.json();
+  let data;
 
-  if (!response.ok) {
-    throw new Error(data.message || "Login failed");
+  try {
+    data = await response.json();
+  } catch {
+    data = {};
   }
 
-  console.log(data);
+  if (!response.ok) {
+    throw new Error(data?.message || "Login failed");
+  }
+
+  const token = data?.token ?? data?.data?.token;
+
+  if (typeof token !== "string" || !token.trim()) {
+    throw new Error("Login response did not contain a token");
+  }
+
+  localStorage.setItem("token", token);
 
   return data;
 };
