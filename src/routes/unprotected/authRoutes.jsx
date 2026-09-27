@@ -1,3 +1,4 @@
+import { Navigate } from "react-router-dom";
 import LoginPage from "@/pages/LoginPage";
 import RegistrationPage from "@/pages/RegistrationPage";
 import ForgotPasswordPage from "@/pages/ForgotPasswordPage";
@@ -21,9 +22,14 @@ const authRoutes = [
     element: <ForgotPasswordPage />,
   },
   {
+    path: "/dashboard2",
+    element: <Navigate to="/dashboard" replace />,
+  },
+  {
     path: "/oauth/callback",
     element: <OAuthCallback />,
   }
+
 ];
 
 export default authRoutes;

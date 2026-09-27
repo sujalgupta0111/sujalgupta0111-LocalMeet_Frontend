@@ -1,11 +1,16 @@
 import { LoginModal } from '@/components/mycomponents/modal'
 import { AnimatedBorder } from "@/components/mycomponents/ui";
+import ThemeToggle from "@/components/icons/ThemeToggle";
 
 export default function LoginPage() {
 
   return (
 
-    <main className="relative min-h-screen overflow-hidden bg-slate-50 px-4 py-8 sm:px-6">
+    <main className="relative min-h-screen overflow-hidden bg-background px-4 py-8 sm:px-6">
+      <div className="absolute right-4 top-4 z-20">
+        <ThemeToggle />
+      </div>
+
       {/* ================= BACKGROUND ================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {/* Violet glow */}
@@ -76,7 +81,7 @@ export default function LoginPage() {
           </AnimatedBorder>
 
           {/* ================= FOOTER ================= */}
-          <p className="mt-6 text-center text-xs text-slate-400">
+          <p className="mt-6 text-center text-xs text-muted-foreground">
             © 2026 Your Application. All rights reserved.
           </p>
         </div>

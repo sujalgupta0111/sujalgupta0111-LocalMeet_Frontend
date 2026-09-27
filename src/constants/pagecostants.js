@@ -20,3 +20,4 @@ export const RegistrationSecureYourAccountText = "Secure your account";
 export const RegistrationStep2SubHeading = "Choose a strong password to secure your account.";
 export const RegistrationAddYourDetailsText = "Add your details";
 export const RegistrationStep3SubHeading = "Add your address details to complete your profile.";
+

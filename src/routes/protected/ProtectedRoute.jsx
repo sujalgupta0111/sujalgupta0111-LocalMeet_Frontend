@@ -8,7 +8,6 @@ import {
 
 const ProtectedRoute = () => {
   const location = useLocation();
-
   const result = validateStoredJwt();
 
   useEffect(() => {

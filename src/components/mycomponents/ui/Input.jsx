@@ -54,7 +54,7 @@ const Input = ({
       {label && (
         <label
           htmlFor={inputId}
-          className="mb-1.5 block text-sm font-medium text-gray-700"
+          className="mb-1.5 block text-sm font-medium text-foreground/80"
         >
           {label}
 
@@ -78,7 +78,7 @@ const Input = ({
             aria-hidden="true"
             className={cn(
               "pointer-events-none absolute left-3 top-1/2 -translate-y-1/2",
-              error ? "text-red-400" : "text-gray-400"
+              error ? "text-red-400" : "text-muted-foreground"
             )}
           />
         )}
@@ -98,19 +98,19 @@ const Input = ({
           aria-invalid={error ? "true" : "false"}
           aria-describedby={error ? errorId : undefined}
           className={cn(
-            "w-full rounded-lg border py-2 outline-none transition",
+            "w-full rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground py-2 outline-none transition",
 
             // Left padding
             Icon ? "pl-10" : "pl-4",
             // Right padding
             isPassword ? "pr-10" : "pr-4",
             // Border
-            error ? "border-red-400" : "border-gray-300",
+            error ? "border-red-400" : "border-border",
             // Focus
-            !error && "focus:border-blue-500 focus:ring-2 focus:ring-blue-200",
+            !error && "focus:border-ring focus:ring-2 focus:ring-ring/20",
             error && "focus:border-red-500 focus:ring-2 focus:ring-red-200",
             // Disabled
-            disabled && "cursor-not-allowed bg-gray-100 text-gray-500",
+            disabled && "cursor-not-allowed bg-muted text-muted-foreground",
 
             className
           )}
@@ -133,8 +133,8 @@ const Input = ({
             className={cn(
               "absolute right-1 top-1/2 -translate-y-1/2",
               "min-h-8 px-2",
-              "text-gray-400",
-              "hover:bg-transparent hover:text-gray-600",
+              "text-muted-foreground",
+              "hover:bg-transparent hover:text-foreground",
               "focus-visible:ring-0"
             )}
           >

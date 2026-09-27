@@ -19,6 +19,10 @@ const LoginModal = () => {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+
+
+  
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event) => {
@@ -83,7 +87,7 @@ const LoginModal = () => {
 
       {/* Header Section */}
       <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900  sm:text-[32px] " >
+        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-[32px]">
           <TextStreamer
             text={loginPageStreamText}
             transitionTime={TRANSITION_TIMING}
@@ -92,7 +96,7 @@ const LoginModal = () => {
           />
         </h1>
 
-        <p className="mt-2 text-sm leading-6 text-slate-500">{loginPageDescriptionText}</p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">{loginPageDescriptionText}</p>
       </div>
 
       {/* Primary Login Form */}
@@ -112,14 +116,14 @@ const LoginModal = () => {
           disabled={loading}
           className="
             w-full rounded-xl
-    border-slate-200
-    bg-slate-50/50
-    text-slate-900
-    placeholder:text-slate-400
+    border-border
+    bg-background/70
+    text-foreground
+    placeholder:text-muted-foreground
     transition-all duration-200
     focus:border-violet-500
-    focus:bg-white
-    focus:text-slate-900
+    focus:bg-background
+    focus:text-foreground
     focus:ring-4
     focus:ring-violet-500/10
           "
@@ -142,14 +146,14 @@ const LoginModal = () => {
             disabled={loading}
             className="
                             w-full rounded-xl
-                            border-slate-200
-                            bg-slate-50/50
-                            text-slate-900
-                            placeholder:text-slate-400
+                            border-border
+                            bg-background/70
+                            text-foreground
+                            placeholder:text-muted-foreground
                             transition-all duration-200
                             focus:border-violet-500
-                            focus:bg-white
-                            focus:text-slate-900
+                            focus:bg-background
+                            focus:text-foreground
                             focus:ring-4
                             focus:ring-violet-500/10
             "
@@ -294,7 +298,7 @@ const LoginModal = () => {
       <DividerLine text={orText} />
 
       {/* Register Link */}
-      <p className="text-center text-sm text-slate-500">
+      <p className="text-center text-sm text-muted-foreground">
         {DontHaveAccountText}{" "}
         <Link
           to="/register"
